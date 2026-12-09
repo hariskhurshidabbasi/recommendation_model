@@ -2,7 +2,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { saveWatch, recentWatches } = require('./watch-db.cjs');
-const port = Number(process.argv[2] ?? 3000);
+const port = Number(process.env.PORT ?? process.argv[2] ?? 3000);
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
 
 const pages = {
   '/': ['index.html', 'text/html'],
@@ -109,4 +110,4 @@ http.createServer((request, response) => {
     response.writeHead(200, { 'Content-Type': type + '; charset=utf-8' });
     response.end(content);
   });
-}).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port));
+}).listen(port, host, () => console.log(`Listening on http://${host}:${port}`));

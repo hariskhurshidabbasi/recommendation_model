@@ -12,6 +12,19 @@ node server.cjs
 
 Personalized Home ke liye `sqlite3` command PATH par honi chahiye. Browser mein [Next Clip](http://127.0.0.1:3000) kholo. Home ka **All** poora catalog dikhata hai aur recent watches ki recommendations pehle rakhta hai. Naye profile mein music pehle dikhta hai. Video select karo to player aur sidebar khulte hain. **Autoplay next** se agle video ka automatic playback control karo. **Add videos** se apni MP4 ya WebM clips add kar sakte ho. Uploads aur unke tags browser ke IndexedDB mein save hote hain.
 
+## Render par deploy karo
+
+GitHub repository ko Render ke **New Web Service** se connect karo. Language **Docker** select karo aur repository root ka `Dockerfile` use karo. Docker image `sqlite3` install karti hai aur server Render ke `PORT` par chalta hai. HTTP health check path `/` rakho.
+
+Deploy ke baad apna public URL laga kar PowerShell mein API check karo.
+
+```powershell
+$api = 'https://YOUR-SERVICE.onrender.com'
+Invoke-RestMethod "$api/api/home" -Headers @{'x-next-clip-profile' = 'demo-user'}
+```
+
+Naye profile ke liye khaali `ids` expected hain. Render Free par local SQLite watch history restart, redeploy ya spin-down par reset ho sakti hai. `/api/home` built-in sample catalog se IDs deta hai. Demo profile header authentication provide nahi karta, isliye private user data bhejne se pehle API authentication add karo.
+
 ## For you kaise banti hai
 
 Server `watch-history.sqlite` mein browser profile, video ID, topic, played seconds, duration aur last watch time save karta hai. Ek hi video ko ek din mein dobara chalane par us din ka sab se zyada watched fraction count hota hai. Pichhle saat din use hote hain, aur har guzre hue din ka weight aadha ho jata hai. Agar recent weight ka 70% Cricket aur 30% AI ho, feed available videos mein se isi ratio ke qareeb aati hai. Ek topic ki maximum target share 80% hai. Baqi jagah doosre topics ke liye hai.
