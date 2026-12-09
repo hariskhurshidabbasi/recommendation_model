@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next Clip</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span>Next Clip</a>
+    <div class="header-actions">
+      <button id="ranking-open" class="secondary" type="button">Ranking details</button>
+      <a id="history-link" href="#watch-history">Watch history</a>
+      <label class="upload">Add videos<input id="files" type="file" accept="video/*,.mp4,.webm,.mov" multiple></label>
+    </div>
+  </header>
+  <main>
+    <p id="status" role="status" hidden></p>
+      <div id="watch-layout" hidden>
+      <div class="watch-main">
+      <section id="watch-player" aria-label="Player" hidden>
+        <div class="stage">
+          <video id="player" controls playsinline muted hidden></video>
+          <div id="online-player" hidden></div>
+          <section id="end-screen" aria-labelledby="end-heading" hidden>
+            <h2 id="end-heading">Up next</h2>
+            <ul id="end-cards"></ul>
+          </section>
+        </div>
+        <div id="details" hidden>
+          <h1 id="title"></h1>
+          <a id="source-link" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+          <form id="tag-form">
+            <label for="tags">Tags <small>Separate with commas</small></label>
+            <div class="tag-edit"><input id="tags" placeholder="football, goals"><button type="submit">Save tags</button></div>
+          </form>
+          <div class="actions">
+            <button id="like" class="secondary" type="button" aria-pressed="false">Like</button>
+            <button id="dislike" class="secondary" type="button" aria-pressed="false">Dislike</button>
+            <button id="restore" class="secondary" type="button" hidden>Show in recommendations</button>
+            <button id="next" type="button">Play next</button>
+            <label><input id="autoplay" type="checkbox" checked> Autoplay next</label>
+          </div>
+        </div>
+      </section>
+      <section id="comments" aria-labelledby="comments-heading">
+        <h2 id="comments-heading">Comments <span id="comment-count"></span></h2>
+        <form id="comment-form">
+          <textarea id="comment-text" aria-label="Write a comment" placeholder="Write a comment" rows="2" maxlength="1000" required></textarea>
+          <button type="submit">Post comment</button>
+        </form>
+        <ul id="comment-list"></ul>
+      </section>
+      </div>
+      <aside id="recommendations" aria-labelledby="recommended" hidden>
+          <h2 id="recommended">Recommended videos</h2>
+          <div id="watch-topics" class="topics" aria-label="Suggested video categories"></div>
+          <p id="hint">Related clips will appear here.</p>
+          <ol id="queue" class="video-grid"></ol>
+      </aside>
+      </div>
+      <section id="browse" class="shelf" aria-labelledby="library-heading">
+          <h2 id="library-heading">Your library <span id="count">0</span></h2>
+          <input id="search" type="search" aria-label="Search videos" placeholder="Search videos or creators">
+          <div id="topics" class="topics" aria-label="Video topics"></div>
+          <p id="library-empty" hidden>No videos found.</p>
+          <ul id="library" class="video-grid"></ul>
+          <button id="more" class="secondary" type="button" hidden>Show more videos</button>
+      </section>
+      <section id="watch-history" class="shelf" aria-labelledby="history-heading">
+        <h2 id="history-heading">Watch history</h2>
+        <p id="history-empty">Videos you watch will appear here.</p>
+        <ul id="history-list" class="video-grid"></ul>
+      </section>
+  </main>
+  <dialog id="ranking-details" aria-labelledby="ranking-title">
+    <div class="ranking-heading">
+      <h2 id="ranking-title">Ranking details</h2>
+      <form method="dialog"><button class="secondary">Close</button></form>
+    </div>
+    <p>Pichhle 7 din · Weight = dekha hua hissa × recent watch ka asar. 24 ghante baad weight aadha hota hai.</p>
+    <p id="ranking-status" role="status"></p>
+    <div id="ranking-tables" hidden>
+      <div class="ranking-scroll">
+        <table aria-label="Topic weights">
+          <thead><tr><th>Topic</th><th>Videos</th><th>Watched</th><th>Weight</th><th>Share</th><th>In top 10</th></tr></thead>
+          <tbody id="ranking-topics"></tbody>
+        </table>
+      </div>
+      <h3>Recent watch records</h3>
+      <div class="ranking-scroll">
+        <table aria-label="Recent watch records">
+          <thead><tr><th>Video</th><th>Topic</th><th>Played / Total</th><th>Weight</th><th>Last watched</th></tr></thead>
+          <tbody id="ranking-watches"></tbody>
+        </table>
+      </div>
+    </div>
+    <button id="ranking-refresh" class="secondary" type="button">Refresh data</button>
+  </dialog>
+</body>
+</html>
